@@ -1,0 +1,16 @@
+Holy Bible for PlayStation 5
+Copyright (C) 2026 Holy Bible PS5 Contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+Built on PS5 React, embeddedReact, ps5-homebrew-ui, ps5-opengl,
+QuickJS-ng, SQLite, and Noto Fonts. See THIRD_PARTY_NOTICES.md for
+full attribution and license details.

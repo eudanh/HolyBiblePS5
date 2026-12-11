@@ -1,0 +1,14 @@
+{
+  "name": "holy-bible-ps5",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Holy Bible — Offline 66-book Evangelical Bible reader for PlayStation 5",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "prepare:assets": "python3 scripts/make-assets.py",
+    "prepare:bibles": "python3 scripts/prepare-bibles.py",
+    "build:ps5": "python3 scripts/build-ps5.py --llvm /usr/lib/llvm18/bin",
+    "build:ps5:inc": "python3 scripts/build-ps5.py --llvm /usr/lib/llvm18/bin --incremental",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

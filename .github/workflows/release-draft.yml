@@ -1,0 +1,64 @@
+name: Prepare release draft
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag matching package.json (vX.Y.Z)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate-tag:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require tag to match package.json version
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          python3 -c 'import json,os,re; t=os.environ["RELEASE_TAG"]; assert re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+",t); assert t=="v"+json.load(open("package.json"))["version"]'
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$(git rev-parse HEAD)"
+  checks:
+    needs: validate-tag
+    uses: ./.github/workflows/checks.yml
+  draft:
+    needs: checks
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: holy-bible-ps5-candidate
+          path: candidate
+      - name: Prepare Prospero Store release assets
+        run: |
+          mkdir -p release-assets
+          SRC_DIR="candidate"
+          if [ -d "candidate/dist/ps5" ]; then
+            SRC_DIR="candidate/dist/ps5"
+          fi
+          cp "$SRC_DIR/HolyBible.exfat" release-assets/HolyBible.exfat
+          cp "$SRC_DIR/HolyBible.zip" release-assets/HolyBible.zip
+          (cd release-assets && sha256sum HolyBible.exfat HolyBible.zip > SHA256SUMS)
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            release-assets/HolyBible.exfat
+            release-assets/HolyBible.zip
+      - name: Create unpublished release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          gh release create "$RELEASE_TAG" --verify-tag --draft --title "Holy Bible $RELEASE_TAG" --notes-file docs/RELEASE_TEMPLATE.md release-assets/HolyBible.exfat release-assets/HolyBible.zip release-assets/SHA256SUMS

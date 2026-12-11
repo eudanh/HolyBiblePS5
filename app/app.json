@@ -1,0 +1,17 @@
+{
+  "titleId": "PPSA28190",
+  "contentId": "UP9000-PPSA28190_00-HOLYBIBLEPS50001",
+  "name": "Holy Bible",
+  "version": "01.000.000",
+  "render": {
+    "width": 1920,
+    "height": 1080
+  },
+  "surface": {
+    "width": 1920,
+    "height": 1080
+  },
+  "timeoutSeconds": 0,
+  "filesystemAccess": "sandbox",
+  "networking": false
+}

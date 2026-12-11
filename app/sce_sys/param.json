@@ -1,0 +1,65 @@
+{
+  "ageLevel": {
+    "default": 0
+  },
+  "amm": {
+    "multimapVaRangeInGib": 512,
+    "pagetableMemorySizeInMib": 256,
+    "vaRangeInGib": 512
+  },
+  "applicationCategoryType": 0,
+  "applicationDrmType": "free",
+  "attribute": 0,
+  "attribute2": 0,
+  "attribute3": 0,
+  "conceptId": "28190",
+  "contentBadgeType": 1,
+  "contentId": "UP9000-PPSA28190_00-HOLYBIBLEPS50001",
+  "contentVersion": "01.000.000",
+  "downloadDataSize": 256,
+  "gameIntent": {
+    "permittedIntents": [
+      {
+        "intentType": "launchActivity"
+      }
+    ]
+  },
+  "kernel": {
+    "cpuPageTableSize": 268435456,
+    "gpuPageTableSize": 268435456
+  },
+  "localizedParameters": {
+    "defaultLanguage": "en-US",
+    "en-US": {
+      "titleName": "Holy Bible"
+    },
+    "pt-BR": {
+      "titleName": "Bíblia Sagrada"
+    },
+    "es-ES": {
+      "titleName": "Santa Biblia"
+    },
+    "es-419": {
+      "titleName": "Santa Biblia"
+    },
+    "fr-FR": {
+      "titleName": "Sainte Bible"
+    },
+    "de-DE": {
+      "titleName": "Die Bibel"
+    },
+    "it-IT": {
+      "titleName": "Sacra Bibbia"
+    }
+  },
+  "masterVersion": "01.00",
+  "pubtools": {
+    "creationDate": "2026-08-22 00:00:00",
+    "loudnessSnd0": "-28.00",
+    "toolVersion": "2.00"
+  },
+  "requiredSystemSoftwareVersion": "0x0000000000000000",
+  "sdkVersion": "0x0000000000000000",
+  "titleId": "PPSA28190",
+  "versionFileUri": ""
+}
